@@ -1,0 +1,38 @@
+<section class="details-page">
+  <div class="details-card">
+    <div class="details-heading">View the Flight</div>
+    <div class="message success-message" *ngIf="successMessage">{{ successMessage }}</div>
+    <div class="message error-message" *ngIf="errorMessage">{{ errorMessage }}</div>
+    <p class="loading" *ngIf="loading">Loading bookings...</p>
+
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Passenger Name</th>
+            <th>bookingId Id</th>
+            <th>No of Tickets</th>
+            <th>Amount</th>
+            <th>Delete</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let booking of flightDetails">
+            <td>{{ booking.passengerName }}</td>
+            <td>{{ booking.id }}</td>
+            <td>{{ booking.noOfTickets }}</td>
+            <td>{{ booking.amount }}</td>
+            <td>
+              <button class="delete-button" (click)="delete(booking.id)"
+                [disabled]="booking.amount >= 5000">Delete</button>
+            </td>
+          </tr>
+          <tr *ngIf="!loading && flightDetails.length === 0">
+            <td colspan="5" class="empty-row">No bookings found.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">The Delete button is enabled only for bookings whose total amount is less than ₹5,000.</p>
+  </div>
+</section>

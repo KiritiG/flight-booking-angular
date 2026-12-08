@@ -1,0 +1,5 @@
+.app-navbar { background: #102b49; min-height: 70px; }
+.navbar-brand { letter-spacing: .2px; }
+.nav-link { margin-left: 14px; padding: 10px 13px !important; border-radius: 5px; }
+.nav-link.active, .nav-link:hover { background: rgba(255,255,255,.14); color: #fff; }
+.app-footer { text-align: center; padding: 14px; color: #64748b; background: #fff; font-size: 12px; }

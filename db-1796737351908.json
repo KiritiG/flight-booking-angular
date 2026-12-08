@@ -1,0 +1,69 @@
+{
+  "flights": [
+    {
+      "id": "IND-101",
+      "flightId": "IND-101",
+      "availableSeats": 25,
+      "fare": 400,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "IND-102",
+      "flightId": "IND-102",
+      "availableSeats": 40,
+      "fare": 350,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "IND-103",
+      "flightId": "IND-103",
+      "availableSeats": 18,
+      "fare": 580,
+      "status": "ACTIVE"
+    },
+    {
+      "id": "IND-104",
+      "flightId": "IND-104",
+      "availableSeats": 12,
+      "fare": 650,
+      "status": "CANCELLED"
+    },
+    {
+      "id": "IND-105",
+      "flightId": "IND-105",
+      "availableSeats": 30,
+      "fare": 650,
+      "status": "ACTIVE"
+    }
+  ],
+  "bookings": [
+    {
+      "id": 2001,
+      "passengerName": "Markel",
+      "flightId": "IND-101",
+      "noOfTickets": 10,
+      "amount": 6000
+    },
+    {
+      "id": 2002,
+      "passengerName": "Louis",
+      "flightId": "IND-102",
+      "noOfTickets": 20,
+      "amount": 7000
+    },
+    {
+      "id": 2003,
+      "passengerName": "Rita",
+      "flightId": "IND-103",
+      "noOfTickets": 4,
+      "amount": 2320
+    },
+    {
+      "id": 2004,
+      "passengerName": "Lizzy",
+      "flightId": "IND-105",
+      "noOfTickets": 2,
+      "amount": 1300
+    }
+  ]
+}

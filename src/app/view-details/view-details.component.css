@@ -1,0 +1,36 @@
+.details-page {
+  min-height: calc(100vh - 70px);
+  padding: 65px 18px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: linear-gradient(120deg, rgba(5,49,91,.82), rgba(22,112,174,.5)),
+    url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1800&q=85') center/cover;
+}
+.details-card {
+  width: min(100%, 900px);
+  padding: 0 18px 20px;
+  border: 7px solid #2789c8;
+  border-radius: 8px;
+  background: rgba(255,255,255,.96);
+  box-shadow: 0 15px 38px rgba(0,0,0,.2);
+}
+.details-heading {
+  margin: 0 -18px 20px;
+  padding: 13px 18px;
+  color: #fff;
+  background: #146fb5;
+  font-weight: 700;
+}
+th { white-space: nowrap; background: #edf4fa; }
+td, th { padding: 12px; }
+.delete-button {
+  color: #fff; background: #d9534f; border: 0; border-radius: 5px;
+  padding: 8px 13px; font-weight: 600;
+}
+.delete-button:disabled { opacity: .45; cursor: not-allowed; }
+.hint { margin: 15px 0 0; color: #526176; font-size: 13px; }
+.message { margin: 0 0 12px; font-weight: 600; }
+.success-message { color: #16834a; }
+.error-message { color: #c62838; }
+.loading, .empty-row { text-align: center; color: #64748b; }

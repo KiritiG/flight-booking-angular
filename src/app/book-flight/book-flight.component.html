@@ -1,0 +1,42 @@
+<section class="booking-page">
+  <div class="booking-card">
+    <div class="card-heading">Book the Flight</div>
+    <form [formGroup]="bookingForm" (ngSubmit)="book()" novalidate>
+      <div class="form-field">
+        <label for="passengerName">Passenger Name</label>
+        <input id="passengerName" type="text" formControlName="passengerName" placeholder="Enter passenger name">
+        <small class="validation" *ngIf="f['passengerName'].touched && f['passengerName'].hasError('required')">Field required</small>
+        <small class="validation" *ngIf="f['passengerName'].touched && f['passengerName'].hasError('minlength')">Enter at least 2 characters</small>
+      </div>
+
+      <div class="form-field">
+        <label for="noOfTickets">Number of Tickets</label>
+        <input id="noOfTickets" type="number" min="1" formControlName="noOfTickets" placeholder="Enter number of tickets">
+        <small class="validation" *ngIf="f['noOfTickets'].touched && f['noOfTickets'].invalid">Enter the number of tickets greater than 0</small>
+      </div>
+
+      <div class="form-field">
+        <label for="flightId">Flight Id</label>
+        <input id="flightId" type="text" formControlName="flightId" placeholder="Example: IND-105" maxlength="7">
+        <small class="validation" *ngIf="f['flightId'].touched && f['flightId'].hasError('required')">Flight ID is required</small>
+        <small class="validation" *ngIf="f['flightId'].touched && f['flightId'].hasError('invalidFlight')">Enter valid flight ID (ABC-123)</small>
+      </div>
+
+      <button class="book-button" type="submit" [disabled]="isSubmitting">
+        {{ isSubmitting ? 'Booking...' : 'Book' }}
+      </button>
+    </form>
+
+    <p class="success-message" role="status" *ngIf="successMessage">{{ successMessage }}</p>
+    <p class="error-message" role="alert" *ngIf="errorMessage">{{ errorMessage }}</p>
+  </div>
+
+  <aside class="flight-info">
+    <h3>Available Flights</h3>
+    <p class="info-note">Fare is calculated per ticket.</p>
+    <div class="flight-row" *ngFor="let flight of flights">
+      <div><strong>{{ flight.flightId }}</strong><span>{{ flight.status }}</span></div>
+      <div>{{ flight.availableSeats }} seats · ₹{{ flight.fare }} / ticket</div>
+    </div>
+  </aside>
+</section>
